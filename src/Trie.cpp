@@ -1,6 +1,6 @@
 // actual implementation of Trie class here
 // <> for std headers 
-// "" for user defined headers
+// "" for user defined headers files
 #include "Trie.h"
 #include <iostream>
 
@@ -92,14 +92,20 @@ bool Trie::insert(const std::string& word){
         // now we don't need to calculate index, we are using map
         // int index = ch - 'a';
 
+        // if character node doesn't exists, create a new character node
         if(node->children.find(ch) == node->children.end()){
             node->children[ch] = new TrieNode();
         }
 
+        // put new character in newly created node
+        // get its reference to everytime to finally put node->isEnd = true
         node = node->children[ch];
     }
 
+    // mark end of word by assigning node->isEnd = true
     node->isEnd = true;
+
+    // return true, for successful insertion of word 
     return true;
 }
 
